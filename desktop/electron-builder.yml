@@ -20,9 +20,9 @@ win:
   icon: ../assets/plain-icon.ico
   target:
     - target: nsis
-      arch: [x64]
+      arch: [x64, arm64]
     - target: portable
-      arch: [x64]
+      arch: [x64, arm64]
 nsis:
   artifactName: Plain-Studio-${version}-windows-${arch}-setup.${ext}
   oneClick: false
