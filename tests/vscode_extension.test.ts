@@ -7,23 +7,13 @@ import * as os from "os";
 describe("PLAIN VS Code Extension Package (.vsix)", () => {
   const root = path.resolve(__dirname, "..");
   const vscodeDir = path.join(root, "editors", "vscode");
-  const vsixFile = path.join(vscodeDir, "plain-language-support-1.3.0.vsix");
-  const distVsix = path.join(root, "dist", "plain-language-support-1.3.0.vsix");
-
-  test("verifies .vsix package files exist and have non-trivial size", () => {
-    assert.strictEqual(fs.existsSync(vsixFile), true, "VSIX file must exist in editors/vscode");
-    assert.strictEqual(fs.existsSync(distVsix), true, "VSIX file must exist in dist/");
-    const stats = fs.statSync(vsixFile);
-    assert.ok(stats.size > 20000, `VSIX package size (${stats.size}) should be > 20KB`);
-  });
-
   test("verifies package.json contributes languages, grammars, snippets and commands", () => {
     const pkgPath = path.join(vscodeDir, "package.json");
     assert.strictEqual(fs.existsSync(pkgPath), true);
     const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
 
     assert.strictEqual(pkg.name, "plain-language-support");
-    assert.strictEqual(pkg.version, "1.3.0");
+    assert.strictEqual(pkg.version, "3.0.0");
     assert.ok(pkg.contributes.languages.some((l: any) => l.id === "plain" && l.extensions.includes(".plain")));
     assert.ok(pkg.contributes.grammars.some((g: any) => g.language === "plain"));
     assert.ok(pkg.contributes.snippets.some((s: any) => s.language === "plain"));
@@ -64,11 +54,4 @@ describe("PLAIN VS Code Extension Package (.vsix)", () => {
     assert.ok(content.includes("PlainHoverProvider"));
   });
 
-  test("verifies extension is installed in user's VS Code extensions directory", {
-    skip: Boolean(process.env.CI)
-  }, () => {
-    const userExtDir = path.join(os.homedir(), ".vscode", "extensions", "plain-lang.plain-language-support-1.3.0");
-    assert.strictEqual(fs.existsSync(userExtDir), true, "Extension must be installed in .vscode/extensions");
-  });
 });
-

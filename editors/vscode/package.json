@@ -2,7 +2,7 @@
   "name": "plain-language-support",
   "displayName": "PLAIN Language",
   "description": "Syntax highlighting, parser diagnostics, builtin documentation, same-document navigation, formatting, and explicit CLI tasks for PLAIN.",
-  "version": "1.3.0",
+  "version": "3.0.0",
   "publisher": "plain-lang",
   "icon": "icons/icon.png",
   "repository": {

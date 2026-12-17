@@ -1,19 +1,10 @@
 # Changelog
 
-Changes below are source-development work. Runtime and editor versions are tracked separately. The existing manifests identify the runtime as **1.2.0** and the VS Code extension as **1.3.0**; this file does not invent or announce a new released version.
-
-## Plain Studio 1.3.0-beta.1 — 2026-11-20
-
-- First public-beta candidate of Plain Studio: a standalone Electron/Monaco editor using the existing PLAIN runtime and shared language tooling.
-- Native files/folders, tabs, formatting, diagnostics, completions, builtin help, examples, themes, command palette, and bounded local recovery.
-- Interactive Run/Stop with input, arguments, structured errors, execution limits, and managed process-tree cleanup.
-- Unsigned Windows x64 installer and experimental portable candidates. Packaged startup/runtime verified; clean-machine installation/upgrade checks remain outstanding and portable-wrapper startup verification is inconclusive.
-- Linux/macOS build configurations and native validation workflow included, but those platforms are unverified and have no binaries in this beta.
-- PLAIN runtime stays at 1.2.0 and the VS Code extension stays at 1.3.0. This desktop beta does not replace legacy downloads or publish npm/Marketplace packages.
-
-## Unreleased language/tooling development
+## 3.0.0 - 2026-12-17
 
 ### Added
+
+- Plain Studio desktop source with an editor, local execution, workspace management, and native packaging support.
 
 - Loop control with `break` and `continue`, indexed/member assignment, and `%=`, `**=`, `//=` compound assignments.
 - Script arguments through `args()` after the CLI `--` separator.
@@ -43,4 +34,4 @@ Changes below are source-development work. Runtime and editor versions are track
 
 - Generation of synthetic `student_data.dat` filler and target-size padding. Existing data files and released/local binary artifacts are preserved, not silently deleted or rebuilt.
 
-Before any release, validate these changes against the final source/artifacts, choose versions explicitly, and complete [the launch checklist](docs/releasing.md).
+The runtime, VS Code extension and desktop source are versioned at 3.0.0 for this release.

@@ -19,7 +19,7 @@ function toast(message: string) {
   toastTimer = setTimeout(() => element.classList.remove("visible"), 5000);
 }
 const previewBridge: DesktopBridge = {
-  async bootstrap() { return { platform: "browser", version: "1.2.0", settings: DEFAULT_SETTINGS, recentFiles: [], recentWorkspaces: [], examples: EXAMPLES }; },
+  async bootstrap() { return { platform: "browser", version: "3.0.0", settings: DEFAULT_SETTINGS, recentFiles: [], recentWorkspaces: [], examples: EXAMPLES }; },
   async openFiles() { toast("File dialogs are available in the desktop app."); return []; },
   async readFile() { throw new Error("Local files are available in the desktop app."); },
   async openFolder() { toast("Open a folder in the desktop app to use the explorer."); return undefined; },
